@@ -1,0 +1,21 @@
+const Booking = require('../models/bookings')
+
+const getBookingsPerRoom = async(req,res) =>{
+    try{
+        const result = await Booking.aggregate([{
+            $group:{
+                _id:'$room',
+                totalBookings:{$sum:1}
+            }
+        },
+        {
+            $lookup:{
+                from:'rooms',
+                localField:'_id',
+                foreignField:'_'
+            }
+
+        }
+    ])
+    }
+}

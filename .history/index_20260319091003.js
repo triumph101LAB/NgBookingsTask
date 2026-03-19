@@ -1,0 +1,20 @@
+const express = require("express")
+const cors = require('cors')
+const path = require('path')
+const connectDB = require('./config/db')
+const dotenv = require('dotenv')
+
+dotenv.config();
+connectDB();
+
+const app = express()
+
+app.use(express.json())
+
+app.use('/uploads', express.static(path.join(__dirname,'uplaods')))
+
+
+app.get('health', (req) =>{
+    re
+})
+

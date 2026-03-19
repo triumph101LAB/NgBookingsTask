@@ -1,0 +1,4 @@
+const express = require('express');
+const router = express.Router();
+const {bookRoom,getBookings,getBookingById} = require('../controllers/booking.controller')
+

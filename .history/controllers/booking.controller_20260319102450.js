@@ -1,0 +1,16 @@
+const Bookings = require('./models/Booking')
+const Room = require('./models/Room')
+
+const bookRoom = async (req,res) =>{
+    try {
+        const {userId,roomId} = req.body;
+
+        if(!userId || roomId) {
+            return res.status(400).json({
+               error:'userId and roomId are required' 
+            });
+        }
+
+        const room  = await Room.
+    }
+}

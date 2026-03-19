@@ -1,0 +1,49 @@
+const Booking = require('./models/Booking')
+const Room = require('./models/Room')
+
+const bookRoom = async (req,res) =>{
+    try {
+        const {userId,roomId} = req.body;
+
+        if(!userId || roomId) {
+            return res.status(400).json({
+               error:'userId and roomId are required' 
+            });
+        }
+        const room  = await Room.findOneAndUpdate(
+            {_id:roomId, available:true},
+            {available:false}, // the updating the available status
+            {new:true}
+        )
+        if(!room){
+            return res.status(409).json({
+                error:'Room is not available or does not exist'
+            })
+        }
+        const booking = await Booking.create({
+            user:userId,
+            room:roomId,
+            status:'confirmed'
+        })
+
+        return res.staus(201).json({
+            message:'Booking successful',
+            booking
+        })
+    }catch(error){
+        console.error('bookRoom error:', error.message)
+        return res.status(500).json({
+            error:'Internal server error'
+        })
+    }    
+} 
+
+const getBookings = async (req,res) =>{
+    try{
+
+        const filter = {}
+        if(req.query.status){
+            
+        }
+    }
+}

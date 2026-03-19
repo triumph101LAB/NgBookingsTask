@@ -1,0 +1,4 @@
+const Booking = require('../models/bookings')
+const getBookingsPerRoom = async(req,res) =>{
+    
+}
